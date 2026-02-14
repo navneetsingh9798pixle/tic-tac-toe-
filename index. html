@@ -5,13 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>Tic Tac Toe Pro</title>
 
-<meta name="google-adsense-account" content="ca-app-pub-6851464163673391~5718396654">
-<meta name="admob-app-id" content="ca-app-pub-6851464163673391~5718396654">
+<!-- APP ID for Android -->
+<meta name="google-adsense-account" content="ca-app-pub-6851464163673391~5846389169">
+<meta name="admob-app-id" content="ca-app-pub-6851464163673391~5846389169">
+
 <meta name="theme-color" content="#764ba2">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
+<!-- Google AdMob SDK -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-app-pub-6851464163673391" crossorigin="anonymous"></script>
 
 <style>
@@ -294,6 +297,7 @@ body {
     50% { transform: translateX(-50%) scale(1.05); }
 }
 
+/* Ad Container */
 .ad-container {
     position: fixed;
     bottom: 0;
@@ -895,6 +899,32 @@ body {
 </head>
 <body>
 
+<!-- AdMob Initialization with NEW Ad Unit ID -->
+<script>
+    // APP ID: ca-app-pub-6851464163673391~5846389169 (in meta tags above)
+    // AD UNIT ID: ca-app-pub-6851464163673391/1767942736 (used below)
+    
+    window.adsbygoogle = window.adsbygoogle || [];
+    
+    function initAdMob() {
+        try {
+            (adsbygoogle = window.adsbygoogle || []).push({
+                google_ad_client: "ca-app-pub-6851464163673391",
+                enable_page_level_ads: false
+            });
+        } catch (e) {
+            console.log("AdMob init error:", e);
+        }
+    }
+    
+    // Load ads when page loads
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initAdMob);
+    } else {
+        initAdMob();
+    }
+</script>
+
 <!-- Splash Screen -->
 <div id="splash" class="screen active">
     <h1>✕ Tic Tac Toe ○</h1>
@@ -933,9 +963,14 @@ body {
         <a onclick="showPolicy('cookies')">Cookies</a>
     </div>
     
+    <!-- Ad Container with NEW Ad Unit ID: ca-app-pub-6851464163673391/1767942736 -->
     <div class="ad-container">
         <div class="ad-placeholder"><span>📢</span> Advertisement</div>
-        <ins class="adsbygoogle" style="display:block; width:100%; height:60px;" data-ad-client="ca-app-pub-6851464163673391" data-ad-slot="6824536710" data-ad-format="banner"></ins>
+        <ins class="adsbygoogle"
+             style="display:block; width:100%; height:60px;"
+             data-ad-client="ca-app-pub-6851464163673391"
+             data-ad-slot="1767942736"
+             data-ad-format="banner"></ins>
     </div>
 </div>
 
@@ -975,9 +1010,14 @@ body {
     <div class="board" id="board"></div>
     <div class="status" id="status">Player X Turn</div>
     
+    <!-- Ad Container with NEW Ad Unit ID: ca-app-pub-6851464163673391/1767942736 -->
     <div class="ad-container">
         <div class="ad-placeholder"><span>📢</span> Advertisement</div>
-        <ins class="adsbygoogle" style="display:block; width:100%; height:60px;" data-ad-client="ca-app-pub-6851464163673391" data-ad-slot="6824536710" data-ad-format="banner"></ins>
+        <ins class="adsbygoogle"
+             style="display:block; width:100%; height:60px;"
+             data-ad-client="ca-app-pub-6851464163673391"
+             data-ad-slot="1767942736"
+             data-ad-format="banner"></ins>
     </div>
 </div>
 
@@ -1036,7 +1076,7 @@ body {
         <h3>Information We Collect</h3>
         <p>We save game scores and settings locally on your device only.</p>
         <h3>Advertising</h3>
-        <p>We use Google AdMob to display ads. AdMob may collect device info and IP address.</p>
+        <p>We use Google AdMob to display ads (App ID: ca-app-pub-6851464163673391~5846389169).</p>
     </div>
 </div>
 
@@ -1086,13 +1126,11 @@ body {
 </div>
 
 <script>
-// ===== FIXED GAME CODE =====
+// ===== GAME CODE =====
 
-// Audio
 const AudioContext = window.AudioContext || window.webkitAudioContext;
 let audioCtx = null;
 
-// Game State
 let currentPlayer = 'X';
 let gameActive = true;
 let gameState = ['', '', '', '', '', '', '', '', ''];
@@ -1105,7 +1143,6 @@ let selectedMode = null;
 let autoResetTimer = null;
 let countdownInterval = null;
 
-// Settings
 let settings = {
     sound: true,
     volume: 0.7,
@@ -1119,34 +1156,29 @@ const winConditions = [
     [0, 4, 8], [2, 4, 6]
 ];
 
-// ===== INITIALIZATION - FIXED =====
+// ===== INITIALIZATION =====
 window.onload = function() {
     console.log("Game loading...");
     loadState();
     
-    // Force show menu after 2 seconds
     setTimeout(function() {
-        console.log("Switching to menu...");
+        console.log("Switching to menu");
         document.getElementById('splash').classList.remove('active');
         document.getElementById('menu').classList.add('active');
     }, 2000);
 };
 
-// ===== SCREEN NAVIGATION - FIXED =====
 function showScreen(screenName) {
-    // Hide all screens
     document.querySelectorAll('.screen').forEach(function(screen) {
         screen.classList.remove('active');
     });
     
-    // Show target screen
     const target = document.getElementById(screenName);
     if (target) {
         target.classList.add('active');
-        console.log("Showing screen: " + screenName);
     }
     
-    // Refresh ads
+    // Refresh ads when switching screens
     if (window.adsbygoogle) {
         try {
             (adsbygoogle = window.adsbygoogle || []).push({});
@@ -1154,7 +1186,7 @@ function showScreen(screenName) {
     }
 }
 
-// ===== LOAD/SAVE STATE =====
+// ===== LOAD/SAVE =====
 function loadState() {
     try {
         const saved = localStorage.getItem('ticTacToeState');
@@ -1162,21 +1194,29 @@ function loadState() {
             const data = JSON.parse(saved);
             scores = data.scores || { X: 0, O: 0, draw: 0 };
             streak = data.streak || { player: null, count: 0 };
-            settings = { ...settings, ...data.settings };
+            settings = Object.assign({}, settings, data.settings);
             difficulty = data.difficulty || 'medium';
             
-            // Apply theme
             if (settings.darkMode) {
                 document.documentElement.setAttribute('data-theme', 'dark');
             }
             
-            // Update UI
             document.getElementById('volumeSlider').value = Math.round(settings.volume * 100);
             document.getElementById('volumeValue').textContent = Math.round(settings.volume * 100);
             updateDifficultyDisplay();
+            
+            if (!settings.cookiesAccepted) {
+                setTimeout(function() {
+                    document.getElementById('cookieConsent').classList.add('show');
+                }, 1000);
+            }
+        } else {
+            setTimeout(function() {
+                document.getElementById('cookieConsent').classList.add('show');
+            }, 1000);
         }
     } catch (e) {
-        console.log("No saved state");
+        console.log("Load error:", e);
     }
 }
 
@@ -1190,18 +1230,16 @@ function saveState() {
     localStorage.setItem('ticTacToeState', JSON.stringify(data));
 }
 
-// ===== MENU FUNCTIONS =====
+// ===== MENU =====
 function selectMode(mode) {
     selectedMode = mode;
     playSound('click');
     
-    // Visual feedback
     document.querySelectorAll('.menu-btn').forEach(function(btn, i) {
         if (i < 2) btn.style.opacity = '0.6';
     });
     event.target.style.opacity = '1';
     
-    // Show/hide difficulty
     const diffSelect = document.getElementById('difficultySelect');
     if (mode === 'ai') {
         diffSelect.classList.add('active');
@@ -1209,7 +1247,6 @@ function selectMode(mode) {
         diffSelect.classList.remove('active');
     }
     
-    // Show start button
     document.getElementById('startBtn').style.display = 'flex';
 }
 
@@ -1217,7 +1254,6 @@ function setDifficulty(level) {
     difficulty = level;
     playSound('click');
     
-    // Update UI
     document.querySelectorAll('.diff-btn').forEach(function(btn) {
         btn.classList.remove('active');
     });
@@ -1231,14 +1267,9 @@ function startGame() {
     
     initAudio();
     gameMode = selectedMode;
-    
-    // Update labels
     document.getElementById('scoreLabelO').textContent = gameMode === 'ai' ? 'Computer' : 'Player O';
     
-    // Switch screen
     showScreen('game');
-    
-    // Init game
     initBoard();
     resetGame();
     updateStreakDisplay();
@@ -1276,7 +1307,6 @@ function playSound(type) {
         osc.start(now);
         osc.stop(now + 0.1);
     } else if (type === 'win') {
-        // Victory sound
         [523.25, 659.25, 783.99, 1046.50].forEach(function(freq, i) {
             const o = audioCtx.createOscillator();
             const g = audioCtx.createGain();
@@ -1363,7 +1393,6 @@ function handleClick(e) {
     
     makeMove(index);
     
-    // AI turn
     if (gameMode === 'ai' && gameActive && currentPlayer === 'O') {
         setTimeout(makeAIMove, 600);
     }
@@ -1383,7 +1412,6 @@ function checkResult() {
     let roundWon = false;
     let winningCombo = [];
     
-    // Check wins
     for (let i = 0; i < winConditions.length; i++) {
         const [a, b, c] = winConditions[i];
         if (gameState[a] && gameState[a] === gameState[b] && gameState[a] === gameState[c]) {
@@ -1398,13 +1426,11 @@ function checkResult() {
         return;
     }
     
-    // Check draw
     if (!gameState.includes('')) {
         handleDraw();
         return;
     }
     
-    // Switch player
     currentPlayer = currentPlayer === 'X' ? 'O' : 'X';
     updateTurnDisplay();
 }
@@ -1427,7 +1453,6 @@ function handleWin(winningCombo) {
     gameActive = false;
     scores[currentPlayer]++;
     
-    // Update streak
     if (streak.player === currentPlayer) {
         streak.count++;
     } else {
@@ -1438,14 +1463,12 @@ function handleWin(winningCombo) {
     updateStreakDisplay();
     saveState();
     
-    // Highlight winning cells
     winningCombo.forEach(function(i) {
         cells[i].classList.add('winner');
     });
     
     playSound('win');
     
-    // Show popup
     const isAI = gameMode === 'ai' && currentPlayer === 'O';
     document.getElementById('winIcon').textContent = currentPlayer === 'X' ? '✕' : '○';
     document.getElementById('winTitle').textContent = isAI ? 'Computer Wins!' : 'Player ' + currentPlayer + ' Wins!';
@@ -1454,10 +1477,7 @@ function handleWin(winningCombo) {
     document.getElementById('overlay').classList.add('show');
     document.getElementById('winnerPopup').classList.add('show');
     
-    // Celebration
     createConfetti();
-    
-    // Auto reset
     startAutoReset();
 }
 
@@ -1679,3 +1699,6 @@ document.addEventListener('dblclick', function(e) { e.preventDefault(); });
 </script>
 </body>
 </html>
+         
+
+        
